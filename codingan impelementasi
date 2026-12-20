@@ -1,0 +1,112 @@
+# GRAF BERBOBOT 
+
+import networkx as nx
+import matplotlib.pyplot as plt
+
+# Membuat graf berbobot
+G = nx.DiGraph()
+
+# Menambahkan edge dengan bobot
+G.add_edge("Kos", "Kampus", weight=2)
+G.add_edge("Kampus", "MR DIY", weight=3)
+G.add_edge("MR DIY", "Kos", weight=4)
+
+# Menentukan posisi simpul
+pos = nx.spring_layout(G, seed=42)
+
+# Menggambar graf
+nx.draw(
+    G,
+    pos,
+    with_labels=True,
+    node_color="lightblue",
+    node_size=1500,
+    font_size=12,
+    arrows=True,
+    arrowsize=20
+)
+
+# Mengambil bobot edge
+labels = nx.get_edge_attributes(G, "weight")
+
+# Menampilkan bobot edge
+nx.draw_networkx_edge_labels(
+    G,
+    pos,
+    edge_labels=labels
+)
+
+plt.title("Graf Berbobot - Rute Perjalanan")
+plt.axis("off")
+plt.show()
+
+# Menentukan jalur terpendek dari Kos ke MR DIY
+sp = nx.shortest_path(
+    G,
+    source="Kos",
+    target="MR DIY",
+    weight="weight"
+)
+
+# Menghitung total bobot jalur terpendek
+total = nx.shortest_path_length(
+    G,
+    source="Kos",
+    target="MR DIY",
+    weight="weight"
+)
+
+print("Shortest Path:", sp)
+print("Total Bobot:", total, "km")
+
+# Menghitung total seluruh rute perjalanan
+total_rute = (
+    G["Kos"]["Kampus"]["weight"]
+    + G["Kampus"]["MR DIY"]["weight"]
+    + G["MR DIY"]["Kos"]["weight"]
+)
+
+print("Total Seluruh Rute:", total_rute, "km")
+
+# Membuat daftar edge pada shortest path
+path_edges = list(zip(sp[:-1], sp[1:]))
+
+# Memberikan warna berbeda pada edge
+edge_colors = [
+    "red" if (u, v) in path_edges
+    else "lightgray"
+    for u, v in G.edges()
+]
+
+# Mengatur ketebalan edge
+edge_widths = [
+    4 if (u, v) in path_edges
+    else 1.5
+    for u, v in G.edges()
+]
+
+# Menggambar graf
+nx.draw(
+    G,
+    pos,
+    edge_color=edge_colors,
+    width=edge_widths,
+    with_labels=True,
+    node_color="lightblue",
+    node_size=1500,
+    font_size=12,
+    arrows=True,
+    arrowsize=20
+)
+
+# Menampilkan bobot edge
+nx.draw_networkx_edge_labels(
+    G,
+    pos,
+    edge_labels=labels,
+    font_color="darkred"
+)
+
+plt.title("Shortest Path Kos ke MR DIY")
+plt.axis("off")
+plt.show()

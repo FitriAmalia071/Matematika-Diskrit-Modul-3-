@@ -8,7 +8,7 @@
 # MAKSUD DAN TUJUAN REPOSITORY 
 - Repository ini dibuat untuk mempelajari dan mengimplementasikan konsep Teori Graf dan Algoritma Graf, meliputi simpul (vertex), sisi (edge), graf berbobot, representasi graf, serta algoritma pencarian dan penentuan jalur ini diterapkan menggunakan program Python untuk memahami hubungan antar simpul, proses penelusuran graf, dan penyelesaian masalah yang berkaitan dengan graf.
 
-#STUDI KASUS 
+# STUDI KASUS 
 - Penerapan Teori Graf dalam Menentukan Jalur Terpendek dari
 
 # ALUR MATERI 

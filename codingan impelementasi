@@ -110,3 +110,79 @@ nx.draw_networkx_edge_labels(
 plt.title("Shortest Path Kos ke MR DIY")
 plt.axis("off")
 plt.show()
+
+# GRAF TIDAK BERBOBOT 
+
+import networkx as nx
+import matplotlib.pyplot as plt
+
+# Membuat graf tidak berbobot
+G = nx.DiGraph()
+
+# Menambahkan edge atau hubungan antar lokasi
+G.add_edge("Kos", "Kampus")
+G.add_edge("Kampus", "MR DIY")
+G.add_edge("MR DIY", "Kos")
+
+# Menentukan posisi simpul
+pos = nx.spring_layout(G, seed=42)
+
+# Menggambar graf
+nx.draw(
+    G,
+    pos,
+    with_labels=True,
+    node_color="lightblue",
+    node_size=1500,
+    font_size=12,
+    arrows=True,
+    arrowsize=20
+)
+
+plt.title("Graf Tidak Berbobot - Rute Perjalanan")
+plt.axis("off")
+plt.show()
+
+# Menentukan jalur dari Kos ke MR DIY
+sp = nx.shortest_path(
+    G,
+    source="Kos",
+    target="MR DIY"
+)
+
+# Menghitung jumlah edge pada jalur
+total = nx.shortest_path_length(
+    G,
+    source="Kos",
+    target="MR DIY"
+)
+
+print("Rute Perjalanan:", sp)
+print("Jumlah Jalur:", total)
+
+# Membuat daftar edge pada jalur
+path_edges = list(zip(sp[:-1], sp[1:]))
+
+# Memberikan warna berbeda pada edge
+edge_colors = [
+    "red" if (u, v) in path_edges else "lightgray"
+    for u, v in G.edges()
+]
+
+# Menggambar graf dengan jalur berwarna merah
+nx.draw(
+    G,
+    pos,
+    with_labels=True,
+    node_color="lightblue",
+    node_size=1500,
+    font_size=12,
+    edge_color=edge_colors,
+    width=3,
+    arrows=True,
+    arrowsize=20
+)
+
+plt.title("Rute Perjalanan Kos ke MR DIY")
+plt.axis("off")
+plt.show()
